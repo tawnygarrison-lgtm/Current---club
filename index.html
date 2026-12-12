@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current Club — Demo</title>
+<style>
+:root{--navy:#092433;--deep:#061923;--teal:#12a6a0;--aqua:#8ce7dc;--gold:#f5c56b;--ink:#eaf5f6;--muted:#a9c2c8;--panel:#103343;--panel2:#164354}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#176071 0,#092433 38%,#061923 100%);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:22px 18px 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,var(--aqua),var(--teal));display:grid;place-items:center;color:#06232e;font-size:24px;font-weight:900;box-shadow:0 8px 24px #00b8a433}.brand h1{font-size:19px;letter-spacing:2px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}.pill{border:1px solid #56d9c65c;color:var(--aqua);background:#0b353e;padding:8px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:stretch;margin-bottom:26px}.hero-main{border:1px solid #75d9d02b;border-radius:25px;padding:28px;background:linear-gradient(120deg,#0e5360dd,#0b2d40ee),radial-gradient(circle at 80% 40%,#2aa89a,transparent 45%);position:relative;overflow:hidden;min-height:220px}.hero-main:after{content:"🐟";position:absolute;right:28px;bottom:-15px;font-size:130px;opacity:.2;transform:rotate(-12deg)}.eyebrow{color:var(--aqua);font-size:11px;letter-spacing:2px;font-weight:800}.hero h2{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:12px 0 10px;max-width:520px}.hero p{color:#c0d9dc;max-width:440px;line-height:1.55;margin:0;font-size:14px}.balance{background:linear-gradient(150deg,#17495a,#0c2d3c);border:1px solid #8ce7dc36;border-radius:25px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}.balance .label{font-size:11px;color:var(--muted);letter-spacing:1.5px;font-weight:700}.amount{font-size:34px;font-weight:850;letter-spacing:-1px;margin:8px 0}.amount span{font-size:13px;color:var(--aqua);font-weight:700;letter-spacing:0}.balance p{font-size:11px;color:var(--muted);line-height:1.45;margin:0}.actions{display:flex;gap:9px;margin-top:15px}.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800;font-size:13px;background:linear-gradient(135deg,#8ce7dc,#22b7a9);color:#06252e;box-shadow:0 6px 18px #00bca633}.btn.secondary{background:#245465;color:var(--ink);box-shadow:none;border:1px solid #80c8cc35}.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 14px}.section-head h3{margin:0;font-size:21px}.section-head span{color:var(--muted);font-size:12px}.tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}.tab{border:1px solid #6ca7ad55;background:#0b2d3a;color:#b9d1d5;padding:9px 14px;border-radius:99px;font-size:12px;font-weight:750}.tab.active{background:#b2f0e6;color:#062a32;border-color:transparent}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.game{background:linear-gradient(160deg,#164454,#0d2c3a);border:1px solid #7ac6c333;border-radius:19px;overflow:hidden;transition:.2s}.game:hover{transform:translateY(-3px);border-color:#8ce7dc99}.art{height:145px;display:grid;place-items:center;font-size:76px;position:relative;overflow:hidden}.art:before,.art:after{content:"";position:absolute;border-radius:50%;background:#ffffff0c}.art:before{width:180px;height:180px;left:-40px;top:-80px}.art:after{width:120px;height:120px;right:-25px;bottom:-60px}.art.fish{background:linear-gradient(135deg,#087f89,#123c62)}.art.deep{background:linear-gradient(135deg,#125b77,#172d58)}.art.slots{background:linear-gradient(135deg,#76502b,#3e2856)}.art.gold{background:linear-gradient(135deg,#87642d,#47324a)}.art span{position:relative;z-index:1;filter:drop-shadow(0 8px 8px #00151c66)}.game-body{padding:15px}.game-body h4{margin:0 0 5px;font-size:16px}.game-body p{margin:0 0 13px;color:var(--muted);font-size:12px}.game-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:10px;color:var(--aqua);background:#0b3541;padding:6px 8px;border-radius:8px}.play{background:#d1f5ed;color:#07313a;border:0;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:850}.notice{margin-top:26px;padding:14px 16px;border:1px solid #8ce7dc32;border-radius:14px;background:#092b38aa;color:#a9c6cc;font-size:11px;line-height:1.5}.notice strong{color:#d5f7ef}.footer{display:flex;justify-content:space-between;gap:12px;color:#77969e;font-size:10px;margin-top:20px}
+.modal{position:fixed;inset:0;background:#00131dd9;display:none;place-items:center;padding:18px;z-index:5}.modal.open{display:grid}.dialog{width:min(440px,100%);background:linear-gradient(160deg,#174858,#092b39);border:1px solid #8ce7dc55;border-radius:22px;padding:22px;box-shadow:0 24px 80px #0008}.dialog-top{display:flex;justify-content:space-between;align-items:center}.dialog h3{margin:8px 0;font-size:23px}.close{border:0;background:#ffffff16;color:white;border-radius:9px;width:34px;height:34px;font-size:20px}.machine{height:155px;border-radius:16px;background:linear-gradient(135deg,#0b3446,#126b76);display:grid;place-items:center;font-size:66px;margin:15px 0}.result{min-height:44px;text-align:center;color:var(--aqua);font-weight:800;padding:10px}.dialog .btn{width:100%}.small{font-size:11px;color:var(--muted);line-height:1.5;text-align:center;margin-top:12px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,1fr)}.hero-main{min-height:190px}.balance{min-height:155px}}
+@media(max-width:440px){.wrap{padding:14px 12px 30px}.games{grid-template-columns:1fr 1fr;gap:10px}.art{height:112px;font-size:60px}.game-body{padding:11px}.game-body h4{font-size:14px}.game-foot{align-items:flex-start;flex-direction:column}.play{width:100%}.hero-main{padding:22px}.hero-main:after{right:8px;font-size:100px}.footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">≈</div><div><h1>CURRENT CLUB</h1><small>PLAY • EXPLORE • ENJOY</small></div></div>
+ <div class="pill">● PRACTICE DEMO</div>
+</header>
+<section class="hero">
+ <div class="hero-main"><div class="eyebrow">WELCOME TO YOUR GAME LOUNGE</div><h2>Find your next<br>favorite game.</h2><p>Explore the game room, choose a title, and try a practice round with demo credits.</p></div>
+ <div class="balance"><div><div class="label">YOUR DEMO BALANCE</div><div class="amount"><b id="credits">1,000</b> <span>credits</span></div><p>Practice credits only. They have no cash value and cannot be purchased or redeemed.</p></div><div class="actions"><button class="btn" id="reset">Reset credits</button></div></div>
+</section>
+<div class="section-head"><h3>Game room</h3><span id="count">4 games</span></div>
+<div class="tabs"><button class="tab active" data-filter="all">All games</button><button class="tab" data-filter="fish">Fishing</button><button class="tab" data-filter="slots">Slots</button></div>
+<section class="games" id="games">
+ <article class="game" data-type="fish"><div class="art fish"><span>🐠</span></div><div class="game-body"><h4>River Catch</h4><p>Cast a line in a bright river adventure.</p><div class="game-foot"><span class="tag">FISHING</span><button class="play" data-name="River Catch" data-emoji="🐠">PRACTICE PLAY</button></div></div></article>
+ <article class="game" data-type="fish"><div class="art deep"><span>🦈</span></div><div class="game-body"><h4>Ocean Hunter</h4><p>Explore the deep and spot sea life.</p><div class="game-foot"><span class="tag">FISHING</span><button class="play" data-name="Ocean Hunter" data-emoji="🦈">PRACTICE PLAY</button></div></div></article>
+ <article class="game" data-type="slots"><div class="art slots"><span>🎰</span></div><div class="game-body"><h4>Golden Reels</h4><p>A colorful, slot-style practice game.</p><div class="game-foot"><span class="tag">SLOT-STYLE</span><button class="play" data-name="Golden Reels" data-emoji="🎰">PRACTICE PLAY</button></div></div></article>
+ <article class="game" data-type="slots"><div class="art gold"><span>🍀</span></div><div class="game-body"><h4>Lucky Sevens</h4><p>Try a classic three-reel theme.</p><div class="game-foot"><span class="tag">SLOT-STYLE</span><button class="play" data-name="Lucky Sevens" data-emoji="🍀">PRACTICE PLAY</button></div></div></article>
+</section>
+<div class="notice"><strong>DEMO ONLY — NO REAL MONEY.</strong> This prototype uses simulated credits and simple practice interactions. It does not connect to a gaming provider, accept deposits, process payments, award prizes, or allow cash redemption.</div>
+<div class="footer"><span>© 2026 Current Club · Concept prototype</span><span>Demo credits have no monetary value.</span></div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+ <div class="dialog"><div class="dialog-top"><span class="eyebrow">PRACTICE ROUND · 10 CREDITS</span><button class="close" id="close" aria-label="Close">×</button></div><h3 id="gameTitle">River Catch</h3><div class="machine" id="machine">🐠</div><div class="result" id="result">Ready when you are.</div><button class="btn" id="playRound">Play practice round</button><p class="small">This is a simulated interaction. No prizes or cash value. Each round uses 10 demo credits.</p></div>
+</div>
+<script>
+let credits=1000, selected='River Catch', emoji='🐠';
+const creditEl=document.getElementById('credits'), modal=document.getElementById('modal');
+function update(){creditEl.textContent=credits.toLocaleString('en-US')}
+document.getElementById('reset').addEventListener('click',()=>{credits=1000;update()});
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');
+ let f=tab.dataset.filter,n=0;document.querySelectorAll('.game').forEach(card=>{let show=f==='all'||card.dataset.type===f;card.style.display=show?'':'none';if(show)n++});document.getElementById('count').textContent=n+' games';
+}));
+document.querySelectorAll('.play').forEach(btn=>btn.addEventListener('click',()=>{
+ selected=btn.dataset.name;emoji=btn.dataset.emoji;document.getElementById('gameTitle').textContent=selected;document.getElementById('machine').textContent=emoji;document.getElementById('result').textContent='Ready when you are.';document.getElementById('playRound').disabled=false;document.getElementById('playRound').textContent='Play practice round';modal.classList.add('open');
+}));
+document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.getElementById('playRound').addEventListener('click',()=>{
+ if(credits<10){document.getElementById('result').textContent='Not enough demo credits. Reset your balance to continue.';return}
+ credits-=10;update();
+ const messages=['Nice round! You explored the game.','Good try! Ready for another practice round?','Round complete. Keep exploring!'];
+ document.getElementById('result').textContent=messages[Math.floor(Math.random()*messages.length)];
+ document.getElementById('playRound').textContent='Play another round';
+});
+</script>
+</body>
+</html>
